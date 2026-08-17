@@ -7,30 +7,399 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <section>
-        <article>
-            <h1>Gorditas Dulces</h1>
-            <h2>La mejor pastelería de la ciudad</h2>
-            <img src="img/Gorditasdulce.jpg" alt="Gorditas Dulces" width="200">
-            
-            <article>
-                <ul>
-                    <li>Mejores postres en la pasteleria </li>
-                    <li>Ingredientes frescos y de calidad</li>
-                    <li>Pasteleria del pueblo
-                        <ul>
-                            <li>Queque vainilla</li>
-                            <li>Tarta de manzana</li>
-                        </ul>
-                    </li>
-                </ul>
-            </article>
-            <p>Pagina de Gorditas Dulces</p>
-        </article>
-    </section>
+    <div class="top-bar">
+        <div class="brand-mini">Gorditas Dulces</div>
+        <div class="cart-pill" aria-label="Productos en el carrito">
+            <span>Carrito</span>
+            <span id="cart-badge">0</span>
+        </div>
+    </div>
+
+    <main class="page-shell">
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">Pastelería artesanal</span>
+                <h1>Gorditas Dulces</h1>
+                <h2>La mejor pastelería de la ciudad</h2>
+                <p class="intro">Disfruta de sabores tradicionales, ingredientes frescos y un servicio cálido que convierte cada momento en una experiencia dulce.</p>
+
+                <div class="actions">
+                    <a href="#catalogo" class="btn btn-primary">Ver menú</a>
+                    <a href="https://wa.me/56957770010" target="_blank" rel="noreferrer" class="btn btn-secondary">WhatsApp</a>
+                    <a href="#contacto" class="btn btn-ghost">Pedir ahora</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="img/Gorditasdulce.jpg" alt="Gorditas Dulces">
+            </div>
+        </section>
+
+        <section class="features" id="menu">
+            <div class="section-heading">
+                <h3>Menú de la semana</h3>
+                <span>Especialmente para ti</span>
+            </div>
+
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <div class="card-tag">Popular</div>
+                    <h4>Gordita de chocolate</h4>
+                    <p>Esponjosa, suave y cubierta con chocolate artesanal.</p>
+                    <div class="price-row">
+                        <strong>$ 2.000</strong>
+                        <button class="mini-btn" type="button" data-product="Gordita de chocolate" data-price="$ 2.000" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <div class="card-tag">Nuevo</div>
+                    <h4>Queque de vainilla</h4>
+                    <p>Clásico, delicado y perfecto para compartir en familia.</p>
+                    <div class="price-row">
+                        <strong>$ 5.000</strong>
+                        <button class="mini-btn" type="button" data-product="Queque de vainilla" data-price="$ 5.000" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="menu-card">
+                    <div class="card-tag">Especial</div>
+                    <h4>Tarta de manzana</h4>
+                    <p>Fruta fresca y un toque dulce con textura casera.</p>
+                    <div class="price-row">
+                        <strong>$ 3.000</strong>
+                        <button class="mini-btn" type="button" data-product="Tarta de manzana" data-price="$ 3.000" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="catalogo" id="catalogo">
+            <div class="section-heading">
+                <h3>Catálogo completo</h3>
+                <span>Todos nuestros sabores</span>
+            </div>
+
+            <div class="filter-bar" aria-label="Categorías de productos">
+                <button class="filter-btn active" type="button" data-filter="todos">Todos</button>
+                <button class="filter-btn" type="button" data-filter="gorditas">Gorditas</button>
+                <button class="filter-btn" type="button" data-filter="tartas">Tartas</button>
+                <button class="filter-btn" type="button" data-filter="brownies">Brownies</button>
+                <button class="filter-btn" type="button" data-filter="especiales">Especiales</button>
+            </div>
+
+            <div class="catalog-grid">
+                <article class="catalog-card" data-category="gorditas">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=900&q=80" alt="Gordita de dulce de leche">
+                    <h4>Gordita de dulce de leche</h4>
+                    <p>Caramelo suave y cremosa.</p>
+                    <div class="price-row">
+                        <strong>$ 2.500</strong>
+                        <button class="mini-btn" type="button" data-product="Gordita de dulce de leche" data-price="$ 2.500" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="catalog-card" data-category="gorditas">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=80" alt="Gordita de frutilla">
+                    <h4>Gordita de frutilla</h4>
+                    <p>Un sabor fresco y muy atractivo.</p>
+                    <div class="price-row">
+                        <strong>$ 2.800</strong>
+                        <button class="mini-btn" type="button" data-product="Gordita de frutilla" data-price="$ 2.800" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="catalog-card" data-category="tartas">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=900&q=80" alt="Queque de naranja">
+                    <h4>Queque de naranja</h4>
+                    <p>Ligero, cítrico y con aroma natural.</p>
+                    <div class="price-row">
+                        <strong>$ 5.500</strong>
+                        <button class="mini-btn" type="button" data-product="Queque de naranja" data-price="$ 5.500" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="catalog-card" data-category="brownies">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80" alt="Brownie casero">
+                    <h4>Brownie casero</h4>
+                    <p>Chocolate intenso y textura húmeda.</p>
+                    <div class="price-row">
+                        <strong>$ 4.200</strong>
+                        <button class="mini-btn" type="button" data-product="Brownie casero" data-price="$ 4.200" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="catalog-card" data-category="tartas">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?auto=format&fit=crop&w=900&q=80" alt="Tarta de oreo">
+                    <h4>Tarta de oreo</h4>
+                    <p>Un clásico irresistible para compartir.</p>
+                    <div class="price-row">
+                        <strong>$ 6.000</strong>
+                        <button class="mini-btn" type="button" data-product="Tarta de oreo" data-price="$ 6.000" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="catalog-card" data-category="especiales">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80" alt="Galletas de mantequilla">
+                    <h4>Galletas de mantequilla</h4>
+                    <p>Perfectas para acompañar café o té.</p>
+                    <div class="price-row">
+                        <strong>$ 3.500</strong>
+                        <button class="mini-btn" type="button" data-product="Galletas de mantequilla" data-price="$ 3.500" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="catalog-card" data-category="especiales">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?auto=format&fit=crop&w=900&q=80" alt="Muffin de arándano">
+                    <h4>Muffin de arándano</h4>
+                    <p>Esponjoso y con un toque frutal muy rico.</p>
+                    <div class="price-row">
+                        <strong>$ 2.600</strong>
+                        <button class="mini-btn" type="button" data-product="Muffin de arándano" data-price="$ 2.600" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="catalog-card" data-category="tartas">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=900&q=80" alt="Pie de limón clásico">
+                    <h4>Pie de limón</h4>
+                    <p>Ácido, fresco y perfecto para terminar bien.</p>
+                    <div class="price-row">
+                        <strong>$ 5.800</strong>
+                        <button class="mini-btn" type="button" data-product="Pie de limón" data-price="$ 5.800" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="catalog-card" data-category="especiales">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80" alt="Chocorramo">
+                    <h4>Chocorramo</h4>
+                    <p>Ideal para un antojo dulce con café.</p>
+                    <div class="price-row">
+                        <strong>$ 4.800</strong>
+                        <button class="mini-btn" type="button" data-product="Chocorramo" data-price="$ 4.800" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="catalog-card" data-category="especiales">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=80" alt="Panque de lúcuma">
+                    <h4>Panque de lúcuma</h4>
+                    <p>Un sabor único, cremoso y muy especial.</p>
+                    <div class="price-row">
+                        <strong>$ 4.500</strong>
+                        <button class="mini-btn" type="button" data-product="Panque de lúcuma" data-price="$ 4.500" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+
+                <article class="catalog-card" data-category="especiales">
+                    <img class="product-image" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Cheesecake frutos rojos">
+                    <h4>Cheesecake frutos rojos</h4>
+                    <p>Suave, cremoso y con un intenso sabor frutal.</p>
+                    <div class="price-row">
+                        <strong>$ 6.500</strong>
+                        <button class="mini-btn" type="button" data-product="Cheesecake frutos rojos" data-price="$ 6.500" onclick="agregarAlCarrito(this)">Agregar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="cart-box" id="contacto">
+            <div class="section-heading cart-header">
+                <h3>Carrito</h3>
+                <div class="cart-actions">
+                    <span id="cart-count">0 productos</span>
+                    <button class="clear-btn" type="button" onclick="vaciarCarrito()">Vaciar carrito</button>
+                </div>
+            </div>
+
+            <ul id="cart-items" class="cart-items">
+                <li class="empty-cart">Tu carrito está vacío.</li>
+            </ul>
+
+            <div class="cart-total-row">
+                <strong>Total:</strong>
+                <span id="cart-total">$ 0</span>
+            </div>
+
+            <button class="checkout-btn" type="button" onclick="enviarCarrito()">Pedir todo por WhatsApp</button>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-icon">✓</div>
+        <div class="toast-content">
+            <strong id="toast-title">Producto agregado</strong>
+            <span id="toast-message">Agrega un producto para continuar.</span>
+        </div>
+    </div>
 
     <footer>
         <p>© 2026 Gorditas Dulces</p>
     </footer>
+
+    <a class="floating-whatsapp" href="https://wa.me/56957770010" target="_blank" rel="noreferrer" aria-label="Pedido por WhatsApp">
+        <span class="whatsapp-icon" aria-hidden="true">✆</span>
+    </a>
+
+    <script>
+        const carrito = [];
+
+        function mostrarNotificacion(tipo, mensaje) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastTitle = document.getElementById('toast-title');
+            const toastIcon = toast.querySelector('.toast-icon');
+
+            if (tipo === 'vacío') {
+                toastIcon.textContent = '!';
+                toastTitle.textContent = 'Carrito vacío';
+                toast.classList.remove('success');
+                toast.classList.add('warning');
+            } else {
+                toastIcon.textContent = '✓';
+                toastTitle.textContent = 'Producto agregado';
+                toast.classList.remove('warning');
+                toast.classList.add('success');
+            }
+
+            toastMessage.textContent = mensaje;
+            toast.classList.add('show');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        function mostrarProductoAgregado(producto) {
+            mostrarNotificacion('success', `${producto} se agregó al carrito.`);
+        }
+
+        function mostrarCarritoVacio() {
+            mostrarNotificacion('vacío', 'Debes agregar al menos un producto antes de pedir.');
+        }
+
+        function parsePrice(value) {
+            return Number(String(value).replace(/[^0-9]/g, '')) || 0;
+        }
+
+        function formatearPrecio(valor) {
+            return new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(valor);
+        }
+
+        function agregarAlCarrito(button) {
+            const nombre = button.dataset.product;
+            const precio = parsePrice(button.dataset.price);
+            const existente = carrito.find(item => item.producto === nombre);
+
+            if (existente) {
+                existente.cantidad += 1;
+            } else {
+                carrito.push({ producto: nombre, precio, cantidad: 1 });
+            }
+
+            mostrarProductoAgregado(nombre);
+            renderCarrito();
+        }
+
+        function cambiarCantidad(producto, delta) {
+            const item = carrito.find(entry => entry.producto === producto);
+
+            if (!item) return;
+
+            item.cantidad += delta;
+
+            if (item.cantidad <= 0) {
+                const index = carrito.findIndex(entry => entry.producto === producto);
+                if (index !== -1) carrito.splice(index, 1);
+            }
+
+            renderCarrito();
+        }
+
+        function eliminarDelCarrito(button) {
+            const nombre = button.dataset.product;
+            const index = carrito.findIndex(item => item.producto === nombre);
+
+            if (index !== -1) {
+                carrito.splice(index, 1);
+                renderCarrito();
+            }
+        }
+
+        function vaciarCarrito() {
+            carrito.length = 0;
+            renderCarrito();
+        }
+
+        function renderCarrito() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            const clearBtn = document.querySelector('.clear-btn');
+            const cartBadge = document.getElementById('cart-badge');
+            const totalCantidad = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+
+            if (cartBadge) cartBadge.textContent = totalCantidad;
+
+            if (carrito.length === 0) {
+                cartItems.innerHTML = '<li class="empty-cart">Tu carrito está vacío.</li>';
+                cartCount.textContent = '0 productos';
+                cartTotal.textContent = '$ 0';
+                if (cartBadge) cartBadge.textContent = '0';
+                clearBtn.disabled = true;
+                clearBtn.style.opacity = '0.5';
+                clearBtn.style.cursor = 'not-allowed';
+                return;
+            }
+
+            const total = carrito.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
+            cartCount.textContent = `${totalCantidad} productos`;
+            cartTotal.textContent = formatearPrecio(total);
+            clearBtn.disabled = false;
+            clearBtn.style.opacity = '1';
+            clearBtn.style.cursor = 'pointer';
+
+            cartItems.innerHTML = carrito.map(item => `
+                <li class="cart-item">
+                    <span class="cart-product">${item.producto}</span>
+                    <div class="qty-box">
+                        <button class="qty-btn" type="button" aria-label="Disminuir cantidad" onclick="cambiarCantidad('${item.producto}', -1)">−</button>
+                        <span>${item.cantidad}</span>
+                        <button class="qty-btn" type="button" aria-label="Aumentar cantidad" onclick="cambiarCantidad('${item.producto}', 1)">+</button>
+                    </div>
+                    <span class="cart-price">${formatearPrecio(item.precio * item.cantidad)}</span>
+                    <button class="remove-item" type="button" data-product="${item.producto}" onclick="eliminarDelCarrito(this)">Quitar</button>
+                </li>
+            `).join('');
+        }
+
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.dataset.filter;
+                filterButtons.forEach(btn => btn.classList.toggle('active', btn === button));
+
+                const cards = document.querySelectorAll('.catalog-card');
+                cards.forEach(card => {
+                    const shouldShow = filter === 'todos' || card.dataset.category === filter;
+                    card.style.display = shouldShow ? 'flex' : 'none';
+                });
+            });
+        });
+
+        function enviarCarrito() {
+            if (carrito.length === 0) {
+                mostrarCarritoVacio();
+                return;
+            }
+
+            const total = carrito.reduce((sum, item) => sum + item.precio * item.cantidad, 0);
+            const detalle = carrito.map(item => `${item.cantidad} x ${item.producto} - ${formatearPrecio(item.precio * item.cantidad)}`).join('\n');
+            const mensaje = encodeURIComponent(`Hola, quiero pedir estos productos:\n${detalle}\n\nTotal: ${formatearPrecio(total)}`);
+            window.open(`https://wa.me/56957770010?text=${mensaje}`, '_blank');
+        }
+
+        renderCarrito();
+    </script>
 </body>
 </html>
