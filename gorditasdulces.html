@@ -2,12 +2,448 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <title>HTML – Pasteleria</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gorditas Dulces - Pastelería artesanal con ingredientes frescos y sabores tradicionales. Ordena en línea y disfruta de nuestras delicias.">
+    <meta name="theme-color" content="#d9577f">
+    <title>Gorditas Dulces - Pastelería Artesanal Premium</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="top-bar">
+    <!-- Navegación -->
+    <header class="navbar">
+        <nav class="nav-container">
+            <div class="nav-brand">
+                <span class="logo">🧁</span>
+                <span class="brand-name">Gorditas Dulces</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio" class="nav-link" data-section="inicio">Inicio</a></li>
+                <li><a href="#menu" class="nav-link" data-section="menu">Menú</a></li>
+                <li><a href="#catalogo" class="nav-link" data-section="catalogo">Catálogo</a></li>
+                <li><a href="#nosotros" class="nav-link" data-section="nosotros">Sobre nosotros</a></li>
+                <li><a href="#horarios" class="nav-link" data-section="horarios">Horarios</a></li>
+                <li><a href="#contacto" class="nav-link" data-section="contacto">Contacto</a></li>
+            </ul>
+            <div class="nav-cart">
+                <button class="cart-btn" id="cartBtn" aria-label="Abrir carrito">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Modal del Carrito -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3>Tu Carrito</h3>
+                <button class="close-btn" id="closeCartBtn" aria-label="Cerrar carrito">&times;</button>
+            </div>
+            <ul id="cart-items" class="cart-items">
+                <li class="empty-cart">Tu carrito está vacío.</li>
+            </ul>
+            <div class="cart-modal-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total">$ 0</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn" type="button" onclick="enviarCarrito()">Pedir por WhatsApp</button>
+                <button class="clear-cart-btn" id="clearCartBtn" type="button" onclick="vaciarCarrito()">Vaciar carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="eyebrow">🍰 Pastelería Artesanal Premium</span>
+                    <h1>Gorditas Dulces</h1>
+                    <h2>Sabores que enamoran</h2>
+                    <p class="intro">Disfruta de sabores tradicionales con ingredientes frescos 100% naturales. Cada producto es elaborado con amor y dedicación para convertir tus momentos especiales en experiencias inolvidables.</p>
+
+                    <div class="actions">
+                        <a href="#catalogo" class="btn btn-primary">Explorar Catálogo</a>
+                        <a href="https://wa.me/56957770010" target="_blank" rel="noreferrer" class="btn btn-secondary">Contactar por WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <img src="img/Gorditasdulce.jpg" alt="Gorditas Dulces - Pastelería artesanal">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Especial de la Semana -->
+        <section class="features" id="menu">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-badge">⭐ Destacados</span>
+                        <h2>Menú de la Semana</h2>
+                    </div>
+                    <p class="section-subtitle">Nuestras creaciones especiales para ti</p>
+                </div>
+
+                <div class="menu-grid">
+                    <article class="product-card featured">
+                        <div class="card-badge">Popular</div>
+                        <div class="card-image">
+                            <span class="emoji">🍫</span>
+                        </div>
+                        <h3>Gordita de Chocolate</h3>
+                        <p>Esponjosa y cubierta con chocolate artesanal de la mejor calidad. Perfecto para los amantes del chocolate.</p>
+                        <div class="ingredients">
+                            <small>Cacao puro, harina premium, huevos frescos</small>
+                        </div>
+                        <div class="card-footer">
+                            <strong class="price">$ 2.000</strong>
+                            <button class="btn-add" type="button" data-product="Gordita de chocolate" data-price="2000" onclick="agregarAlCarrito(this)">Agregar</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card featured">
+                        <div class="card-badge">Nuevo</div>
+                        <div class="card-image">
+                            <span class="emoji">🧁</span>
+                        </div>
+                        <h3>Queque de Vainilla</h3>
+                        <p>Clásico y delicado, perfecto para compartir en familia. Hecho con vainilla Madagascar pura.</p>
+                        <div class="ingredients">
+                            <small>Vainilla pura, mantequilla sin sal, huevos orgánicos</small>
+                        </div>
+                        <div class="card-footer">
+                            <strong class="price">$ 5.000</strong>
+                            <button class="btn-add" type="button" data-product="Queque de vainilla" data-price="5000" onclick="agregarAlCarrito(this)">Agregar</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card featured">
+                        <div class="card-badge">Favorito</div>
+                        <div class="card-image">
+                            <span class="emoji">🍎</span>
+                        </div>
+                        <h3>Tarta de Manzana</h3>
+                        <p>Fruta fresca y un toque dulce con textura casera. Hecha con manzanas recién seleccionadas.</p>
+                        <div class="ingredients">
+                            <small>Manzanas frescas, canela, azúcar puro</small>
+                        </div>
+                        <div class="card-footer">
+                            <strong class="price">$ 3.000</strong>
+                            <button class="btn-add" type="button" data-product="Tarta de manzana" data-price="3000" onclick="agregarAlCarrito(this)">Agregar</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catálogo Completo -->
+        <section class="catalog" id="catalogo">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-badge">📋 Completo</span>
+                        <h2>Catálogo de Productos</h2>
+                    </div>
+                    <p class="section-subtitle">Todos nuestros deliciosos sabores disponibles</p>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="Filtrar productos por categoría">
+                    <button class="filter-btn active" type="button" data-filter="todos">Todos</button>
+                    <button class="filter-btn" type="button" data-filter="gorditas">Gorditas</button>
+                    <button class="filter-btn" type="button" data-filter="tartas">Tartas</button>
+                    <button class="filter-btn" type="button" data-filter="brownies">Brownies</button>
+                    <button class="filter-btn" type="button" data-filter="especiales">Especiales</button>
+                </div>
+
+                <div class="catalog-grid">
+                    <article class="product-card" data-category="gorditas">
+                        <div class="card-image"><span class="emoji">🍯</span></div>
+                        <h3>Gordita Dulce de Leche</h3>
+                        <p>Caramelo suave y cremosa con ese sabor clásico que todos amamos.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 2.500</strong>
+                            <button class="btn-add" type="button" data-product="Gordita de dulce de leche" data-price="2500" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="gorditas">
+                        <div class="card-image"><span class="emoji">🍓</span></div>
+                        <h3>Gordita de Frutilla</h3>
+                        <p>Sabor fresco y muy atractivo con frutillas naturales.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 2.800</strong>
+                            <button class="btn-add" type="button" data-product="Gordita de frutilla" data-price="2800" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="tartas">
+                        <div class="card-image"><span class="emoji">🍊</span></div>
+                        <h3>Queque de Naranja</h3>
+                        <p>Ligero, cítrico y con aroma natural que revitaliza.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 5.500</strong>
+                            <button class="btn-add" type="button" data-product="Queque de naranja" data-price="5500" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="brownies">
+                        <div class="card-image"><span class="emoji">🍫</span></div>
+                        <h3>Brownie Casero</h3>
+                        <p>Chocolate intenso y textura húmeda que derrite en la boca.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 4.200</strong>
+                            <button class="btn-add" type="button" data-product="Brownie casero" data-price="4200" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="tartas">
+                        <div class="card-image"><span class="emoji">🍪</span></div>
+                        <h3>Tarta de Oreo</h3>
+                        <p>Un clásico irresistible con la combinación perfecta de sabores.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 6.000</strong>
+                            <button class="btn-add" type="button" data-product="Tarta de oreo" data-price="6000" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="especiales">
+                        <div class="card-image"><span class="emoji">🧈</span></div>
+                        <h3>Galletas de Mantequilla</h3>
+                        <p>Perfectas para acompañar tu café o té favorito.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 3.500</strong>
+                            <button class="btn-add" type="button" data-product="Galletas de mantequilla" data-price="3500" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="especiales">
+                        <div class="card-image"><span class="emoji">🫐</span></div>
+                        <h3>Muffin de Arándano</h3>
+                        <p>Esponjoso con un toque frutal muy rico y refrescante.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 2.600</strong>
+                            <button class="btn-add" type="button" data-product="Muffin de arándano" data-price="2600" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="tartas">
+                        <div class="card-image"><span class="emoji">🍋</span></div>
+                        <h3>Pie de Limón</h3>
+                        <p>Ácido, fresco y perfecto para terminar cualquier comida.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 5.800</strong>
+                            <button class="btn-add" type="button" data-product="Pie de limón" data-price="5800" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="especiales">
+                        <div class="card-image"><span class="emoji">☕</span></div>
+                        <h3>Chocorramo</h3>
+                        <p>Ideal para un antojo dulce con tu café de la mañana.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 4.800</strong>
+                            <button class="btn-add" type="button" data-product="Chocorramo" data-price="4800" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="especiales">
+                        <div class="card-image"><span class="emoji">🟠</span></div>
+                        <h3>Panque de Lúcuma</h3>
+                        <p>Un sabor único, cremoso y muy especial del Perú.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 4.500</strong>
+                            <button class="btn-add" type="button" data-product="Panque de lúcuma" data-price="4500" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="especiales">
+                        <div class="card-image"><span class="emoji">🍓</span></div>
+                        <h3>Cheesecake Frutos Rojos</h3>
+                        <p>Suave, cremoso con un intenso sabor frutal.</p>
+                        <div class="card-footer">
+                            <strong class="price">$ 6.500</strong>
+                            <button class="btn-add" type="button" data-product="Cheesecake frutos rojos" data-price="6500" onclick="agregarAlCarrito(this)">+</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre Nosotros -->
+        <section class="about" id="nosotros">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Sobre Nosotros</h2>
+                        <p>Somos una pastelería artesanal con más de 10 años de experiencia creando momentos dulces. Cada producto es elaborado con ingredientes frescos, cuidadosamente seleccionados y preparados con amor.</p>
+                        
+                        <div class="about-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <div>
+                                    <h4>Ingredientes Frescos</h4>
+                                    <p>Únicamente utilizamos ingredientes 100% naturales y frescos</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <div>
+                                    <h4>Elaboración Artesanal</h4>
+                                    <p>Cada producto es hecho a mano con técnicas tradicionales</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <div>
+                                    <h4>Servicio Excepcional</h4>
+                                    <p>Atención personalizada y entregas puntuales garantizadas</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">✓</span>
+                                <div>
+                                    <h4>Opciones Especiales</h4>
+                                    <p>Hacemos personalizaciones para eventos especiales</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="image-placeholder">
+                            <span class="big-emoji">👩‍🍳</span>
+                            <p>Hechos con pasión</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonios -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-badge">⭐ Clientes</span>
+                        <h2>Lo que Dicen de Nosotros</h2>
+                    </div>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"Los productos de Gorditas Dulces son increíbles. La calidad y el sabor son incomparables. ¡Recomendado 100%!"</p>
+                        <div class="testimonial-author">
+                            <strong>María González</strong>
+                            <span>Clienta Verificada</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"Ordené para el cumpleaños de mi hija y todos quedaron maravillados. El servicio fue rápido y puntual."</p>
+                        <div class="testimonial-author">
+                            <strong>Carlos Martínez</strong>
+                            <span>Clienta Verificada</span>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p>"Los brownies son adictivos. He probado varios lugares y estos definitivamente son los mejores."</p>
+                        <div class="testimonial-author">
+                            <strong>Javier López</strong>
+                            <span>Clienta Verificada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Horarios y Contacto -->
+        <section class="contact-section" id="horarios">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <h3>📍 Ubicación</h3>
+                        <p>Calle Principal 123<br>
+                        Barrio Centro<br>
+                        Santiago, Chile</p>
+                        <a href="https://maps.google.com" target="_blank" class="btn btn-secondary">Ver en Mapa</a>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3>🕐 Horarios</h3>
+                        <p><strong>Lunes - Viernes:</strong> 9:00 AM - 8:00 PM<br>
+                        <strong>Sábados:</strong> 10:00 AM - 9:00 PM<br>
+                        <strong>Domingos:</strong> 10:00 AM - 7:00 PM</p>
+                        <p class="note">*Entregas hasta 1 hora antes del cierre</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3>📞 Contacto</h3>
+                        <p><strong>WhatsApp:</strong> +56 9 5777 0010<br>
+                        <strong>Email:</strong> info@gorditasdulces.cl<br>
+                        <strong>Teléfono:</strong> +56 2 3456 7890</p>
+                        <a href="https://wa.me/56957770010" target="_blank" class="btn btn-primary">Chat por WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="alert" aria-live="polite" aria-atomic="true">
+        <div class="toast-content">
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Gorditas Dulces</h4>
+                    <p>Pastelería artesanal con ingredientes frescos y sabores únicos.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#menu">Menú</a></li>
+                        <li><a href="#catalogo">Catálogo</a></li>
+                        <li><a href="#nosotros">Sobre Nosotros</a></li>
+                        <li><a href="#horarios">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" aria-label="Facebook">f</a>
+                        <a href="https://instagram.com" target="_blank" aria-label="Instagram">📷</a>
+                        <a href="https://wa.me/56957770010" target="_blank" aria-label="WhatsApp">💬</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Gorditas Dulces. Todos los derechos reservados. | Hecho con 💖 y pasión por nuestro equipo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a class="floating-whatsapp" href="https://wa.me/56957770010" target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp">
+        💬
+    </a>
+
+    <script src="js/app.js"></script>
         <div class="brand-mini">Gorditas Dulces</div>
         <div class="cart-pill" aria-label="Productos en el carrito">
             <span>Carrito</span>
